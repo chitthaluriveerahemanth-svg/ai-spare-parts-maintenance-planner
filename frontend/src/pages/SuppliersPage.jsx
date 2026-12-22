@@ -104,14 +104,14 @@ export default function SuppliersPage({ showToast }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="relative">
+        <div className="relative w-full sm:w-64">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search supplier name or code..."
-            className="pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-lg text-sm w-64 outline-none focus:ring-2 focus:ring-indigo-500"
+            className="pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-lg text-sm w-full outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
         <button
