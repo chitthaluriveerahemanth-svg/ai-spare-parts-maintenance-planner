@@ -52,10 +52,18 @@ public class AiIntegrationService {
         this.notificationService = notificationService;
     }
 
+    private String getBaseAiUrl() {
+        String base = aiServiceUrl == null ? "http://localhost:8000" : aiServiceUrl.trim();
+        if (!base.startsWith("http://") && !base.startsWith("https://")) {
+            base = "http://" + base;
+        }
+        return base.replaceAll("/+$", "");
+    }
+
     public Map<String, Object> getModelStatus() {
         try {
             ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
-                    aiServiceUrl + "/model-status",
+                    getBaseAiUrl() + "/model-status",
                     HttpMethod.GET,
                     null,
                     new ParameterizedTypeReference<>() {});
@@ -63,7 +71,7 @@ public class AiIntegrationService {
         } catch (Exception ex) {
             Map<String, Object> fallback = new LinkedHashMap<>();
             fallback.put("status", "UNAVAILABLE");
-            fallback.put("error", "AI Service unreachable at " + aiServiceUrl + ": " + ex.getMessage());
+            fallback.put("error", "AI Service unreachable at " + getBaseAiUrl() + ": " + ex.getMessage());
             return fallback;
         }
     }
@@ -88,7 +96,7 @@ public class AiIntegrationService {
         req.setMinimumStockLevel(part.getMinimumStockLevel());
 
         FastApiDemandResponse aiResp = restTemplate.postForObject(
-                aiServiceUrl + "/predict-demand", req, FastApiDemandResponse.class);
+                getBaseAiUrl() + "/predict-demand", req, FastApiDemandResponse.class);
 
         if (aiResp == null) {
             throw new IllegalStateException("Empty response from AI demand prediction service");
@@ -185,7 +193,7 @@ public class AiIntegrationService {
         req.setProductionImportance(machine.getProductionImportance());
 
         FastApiMaintenanceResponse aiResp = restTemplate.postForObject(
-                aiServiceUrl + "/predict-maintenance-risk", req, FastApiMaintenanceResponse.class);
+                getBaseAiUrl() + "/predict-maintenance-risk", req, FastApiMaintenanceResponse.class);
 
         if (aiResp == null) {
             throw new IllegalStateException("Empty response from AI maintenance risk service");

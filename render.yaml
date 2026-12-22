@@ -2,8 +2,8 @@
 # Docs: https://render.com/docs/blueprint-spec
 #
 # Note: Render does not provide a managed MySQL add-on; provide your external
-# MySQL 8.0 connection details (e.g., Aiven, PlanetScale, Railway, or AWS RDS)
-# when Render prompts for the MYSQL_* environment variables during Blueprint setup.
+# MySQL 8.0 connection details (e.g., Aiven, Railway, or AWS RDS) when Render
+# prompts for the MYSQL_* environment variables during Blueprint setup.
 
 services:
   # 1. Python FastAPI AI/ML Microservice (Random Forest Regressor & Classifier)
@@ -32,7 +32,7 @@ services:
         fromService:
           type: web
           name: smartfactory-ai-service
-          property: url
+          property: hostport
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGINS
@@ -60,8 +60,6 @@ services:
         source: /*
         destination: /index.html
     envVars:
+      # Update if Render assigns a different public subdomain to smartfactory-backend
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: smartfactory-backend
-          property: url
+        value: https://smartfactory-backend.onrender.com/api
