@@ -1,0 +1,67 @@
+# Render Blueprint — AI-Based Spare Parts Demand and Maintenance Prioritization Planner
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Note: Render does not provide a managed MySQL add-on; provide your external
+# MySQL 8.0 connection details (e.g., Aiven, PlanetScale, Railway, or AWS RDS)
+# when Render prompts for the MYSQL_* environment variables during Blueprint setup.
+
+services:
+  # 1. Python FastAPI AI/ML Microservice (Random Forest Regressor & Classifier)
+  - type: web
+    name: smartfactory-ai-service
+    runtime: python
+    rootDir: ai-service
+    plan: free
+    buildCommand: pip install -r requirements.txt && python train_models.py
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /model-status
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+
+  # 2. Java 17 + Spring Boot 3 REST API Backend
+  - type: web
+    name: smartfactory-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: smartfactory-ai-service
+          property: url
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://*.onrender.com,http://localhost:5173
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_DB
+        value: spare_parts_planner
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+
+  # 3. React + Vite Static Frontend
+  - type: web
+    name: smartfactory-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: smartfactory-backend
+          property: url
