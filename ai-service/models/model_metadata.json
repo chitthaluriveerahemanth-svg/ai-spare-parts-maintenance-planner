@@ -1,0 +1,66 @@
+{
+  "trained_at": "2026-12-14T08:45:48.334299+00:00",
+  "dataset_source": "Synthetic manufacturing dataset (generated via data_generator.py)",
+  "demand_model": {
+    "algorithm": "RandomForestRegressor",
+    "features": [
+      "spare_part_id",
+      "previous_consumption",
+      "monthly_demand",
+      "historical_maintenance_frequency",
+      "machine_usage",
+      "production_schedule",
+      "seasonal_demand_pattern",
+      "supplier_lead_time"
+    ],
+    "train_samples": 1200,
+    "test_samples": 300,
+    "metrics": {
+      "mae": 1.2437,
+      "rmse": 1.5637,
+      "r2_score": 0.9406
+    },
+    "feature_importances": {
+      "spare_part_id": 0.0073,
+      "previous_consumption": 0.3766,
+      "monthly_demand": 0.4835,
+      "historical_maintenance_frequency": 0.0445,
+      "machine_usage": 0.0559,
+      "production_schedule": 0.0168,
+      "seasonal_demand_pattern": 0.0085,
+      "supplier_lead_time": 0.0068
+    }
+  },
+  "maintenance_model": {
+    "algorithm": "RandomForestClassifier",
+    "features": [
+      "operating_hours",
+      "previous_breakdowns",
+      "maintenance_history_count",
+      "equipment_readings",
+      "work_order_history_count",
+      "machine_criticality",
+      "production_importance"
+    ],
+    "classes": [
+      "HIGH_RISK",
+      "LOW_RISK",
+      "MEDIUM_RISK"
+    ],
+    "train_samples": 1200,
+    "test_samples": 300,
+    "metrics": {
+      "accuracy": 0.9,
+      "f1_macro": 0.776
+    },
+    "feature_importances": {
+      "operating_hours": 0.1938,
+      "previous_breakdowns": 0.235,
+      "maintenance_history_count": 0.0598,
+      "equipment_readings": 0.3493,
+      "work_order_history_count": 0.0915,
+      "machine_criticality": 0.0382,
+      "production_importance": 0.0324
+    }
+  }
+}

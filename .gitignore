@@ -1,0 +1,28 @@
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Java / Maven / Spring Boot
+backend/target/
+*.jar
+*.war
+*.class
+backend/src/main/resources/application-local.properties
+
+# Python / AI Service
+ai-service/__pycache__/
+ai-service/**/__pycache__/
+*.py[cod]
+ai-service/venv/
+ai-service/.venv/
+
+# Environment & IDE
+.env
+.env.local
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
